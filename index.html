@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pruthviraj Shinde | Space Systems Engineer</title>
     <meta name="description"
-        content="Mission-driven Space Systems Engineer specializing in high-fidelity simulations and orbital mechanics.">
+        content="M.Sc. Space Science & Technology student at the University of Bremen and Mechatronics engineer — mission operations, spacecraft simulation, and embedded systems.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
 </head>
 
 <body>
-    <canvas id="starfield"></canvas>
+    <canvas id="starfield" aria-hidden="true"></canvas>
 
     <nav id="navbar">
         <div class="nav-container">
@@ -42,19 +42,26 @@
     <header class="hero" id="home">
         <div class="hero-bg-overlay"></div>
         <div class="hero-content">
-            <span class="mission-tag">Mission Status: Active</span>
+            <span class="mission-tag">Open to Working Student / HiWi / Intern roles</span>
             <h1 class="hero-title">
                 <span class="gradient-text">Building the future</span><br>
                 of space systems.
             </h1>
             <p class="hero-desc">
-                Space Science Master's student & Mechatronics Engineer.
-                Bridging the gap between hardware reliability and intelligent aerospace software.
+                M.Sc. Space Science &amp; Technology student at the University of Bremen and Mechatronics engineer.
+                Mission operations, spacecraft simulation, and the embedded hardware underneath it.
             </p>
             <div class="hero-btns">
                 <a href="#projects" class="btn btn-primary">View Missions <i class="fas fa-chevron-right"></i></a>
+                <a href="./Pruthviraj_Shinde_CV.pdf" class="btn btn-outline" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
                 <a href="#contact" class="btn btn-outline">Initialize Contact</a>
             </div>
+            <ul class="hero-stats">
+                <li><strong>M.Sc.</strong><span>Space Science &amp; Tech, Bremen</span></li>
+                <li><strong>2 yrs</strong><span>R&amp;D: embedded &amp; drones</span></li>
+                <li><strong>YAMCS</strong><span>Mission control &amp; telemetry</span></li>
+                <li><strong>EN C1 / DE B1</strong><span>Bremen, Germany</span></li>
+            </ul>
         </div>
     </header>
 
@@ -67,18 +74,18 @@
             </div>
             <div class="about-content">
                 <div class="about-text reveal">
-                    <p>I am a Mechatronics engineer turned Space Science researcher — someone who has spent years
-                        learning how physical systems and digital intelligence must work together perfectly before
-                        anything leaves the ground.
-                        My work spans two worlds simultaneously. On one side: embedded systems, sensor integration, PCB
-                        design, and microcontroller programming — the tangible hardware that makes systems real. On the
-                        other: high-fidelity simulation, trajectory optimization, mission operations, and autonomous
-                        control — the digital intelligence that makes systems smart.
-                        I do not see these as separate disciplines. I see them as two halves of the same engineering
-                        problem. That perspective drives everything I build.
-                        Currently pursuing my Master's in Space Science and Technology at the University of Bremen —
-                        focused on turning that perspective into tools, simulations, and systems that matter.</p>
-
+                    <p>I am a Mechatronics engineer turned Space Science researcher — someone who spent years learning
+                        how physical systems and digital intelligence have to work together before anything leaves the
+                        ground.</p>
+                    <p>My work spans two worlds at once. On one side: embedded systems, sensor integration, PCB design,
+                        and microcontroller firmware — the hardware that makes a system real. On the other:
+                        high-fidelity simulation, trajectory optimization, mission operations, and telemetry anomaly
+                        detection — the software that makes it smart. I do not treat these as separate disciplines; they
+                        are two halves of the same engineering problem.</p>
+                    <p>Currently pursuing my <strong>M.Sc. in Space Science and Technology at the University of
+                            Bremen</strong>, turning that perspective into tools, simulations, and systems that matter —
+                        and looking for a working-student, HiWi, internship, or master-thesis role where they are
+                        needed.</p>
                 </div>
             </div>
         </div>
@@ -93,21 +100,22 @@
             </div>
             <div class="timeline">
                 <div class="timeline-item reveal">
-                    <div class="timeline-date">2024 — Present</div>
+                    <div class="timeline-date">Oct 2024 — Present</div>
                     <div class="timeline-content">
-                        <h3>M.Sc. Space Science & Technology</h3>
+                        <h3>M.Sc. Space Science &amp; Technology</h3>
                         <p><strong>University of Bremen, Germany</strong></p>
-                        <p>Focusing on Satellite Systems, Orbital Mechanics, and Space Mission Operations. Current focus
-                            on YAMCS integration and high-fidelity EPS simulations.</p>
+                        <p>Coursework: object-oriented Python, satellite communication systems, sensors and measurement
+                            techniques, space electronics (Verilog-based digital design). Focus: spacecraft subsystem
+                            design, simulation-based modelling, and digital engineering tools.</p>
                     </div>
                 </div>
                 <div class="timeline-item reveal">
-                    <div class="timeline-date">2019 — 2023</div>
+                    <div class="timeline-date">Aug 2020 — Jul 2024</div>
                     <div class="timeline-content">
-                        <h3>B.Tech / B.E. in Mechatronics Engineering</h3>
-                        <p><strong>Pune, India</strong></p>
-                        <p>Graduated with a **Grade of 8.5**. Developed core expertise in robotics, control systems, and
-                            embedded hardware design.</p>
+                        <h3>B.Tech in Mechatronics Engineering</h3>
+                        <p><strong>Symbiosis Skills and Professional University, Pune, India</strong></p>
+                        <p>Final grade <strong>8.5 / 10</strong>. Integration of mechanical, electronic, and software
+                            systems; control systems design; embedded architecture; prototyping and validation.</p>
                     </div>
                 </div>
             </div>
@@ -119,38 +127,48 @@
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-num">03 // TECHNICAL ARSENAL</span>
-                <h2 class="section-title">Expertise & Skills.</h2>
+                <h2 class="section-title">Expertise &amp; Skills.</h2>
             </div>
             <div class="skills-grid reveal">
                 <div class="skill-box">
-                    <h4>Space Systems & Ops</h4>
-                    <div class="skill-list">YAMCS (MCS), Orbital Mechanics, Mission Control, Ground Station Ops, CubeSat
-                        Architecture</div>
+                    <h4>Mission Operations &amp; Control</h4>
+                    <div class="skill-list">YAMCS (mission database, alarms, commands), ground station scheduling,
+                        telemetry monitoring, anomaly detection, SOP development &amp; procedure automation</div>
                 </div>
                 <div class="skill-box">
-                    <h4>Simulation & Control</h4>
-                    <div class="skill-list">Python, MATLAB/Simulink, Simscape, Control Systems, Thermal Dynamics, Power
-                        Balance</div>
+                    <h4>Orbital Mechanics &amp; Mission Analysis</h4>
+                    <div class="skill-list">Hohmann transfers, inclination changes, RAAN drift &amp; J2 perturbation,
+                        TLE propagation (Skyfield), delta-V budgeting, launch window optimization, Max-Q analysis</div>
                 </div>
                 <div class="skill-box">
-                    <h4>Embedded & Hardware</h4>
-                    <div class="skill-list">C/C++, PIC18, STM32, ESP32, Verilog, Sensor Fusion, PCB Design (EasyEDA),
-                        PCB Diagnostics</div>
+                    <h4>Spacecraft Systems &amp; Simulation</h4>
+                    <div class="skill-list">EPS simulation, Li-ion battery modelling, thermal networks, satellite
+                        communication links, Monte Carlo methods, parametric modelling</div>
                 </div>
                 <div class="skill-box">
-                    <h4>CAD & Engineering</h4>
-                    <div class="skill-list">SolidWorks, Fusion 360, Structural Load Analysis (Max-Q), Mechatronic System
-                        Integration</div>
+                    <h4>Embedded &amp; Hardware</h4>
+                    <div class="skill-list">Embedded C, PIC18, STM32, Arduino ATmega, ESP32, sensor integration &amp;
+                        fusion, PCB design (KiCAD, EasyEDA), Verilog (basics)</div>
                 </div>
                 <div class="skill-box">
-                    <h4>Software & ML</h4>
-                    <div class="skill-list">TinyML, PyTorch, Streamlit, Plotly, Git/GitHub, Linux (Basic), Digital
-                        Communication Links</div>
+                    <h4>Programming &amp; Data</h4>
+                    <div class="skill-list">Python (advanced, OOP), MATLAB/Simulink, NumPy, SciPy, Pandas, Pydantic,
+                        Streamlit, Matplotlib, Git/GitHub/GitLab CI-CD</div>
+                </div>
+                <div class="skill-box">
+                    <h4>Systems Engineering &amp; CAD</h4>
+                    <div class="skill-list">Systems decomposition, requirements analysis, V-model lifecycle, SolidWorks,
+                        Fusion 360, LaTeX (Overleaf), automated PDF reporting</div>
+                </div>
+                <div class="skill-box">
+                    <h4>AI, LLMs &amp; Automation</h4>
+                    <div class="skill-list">Prompt engineering, agentic workflow design, AgentScope multi-agent
+                        framework, Gemini API, REST API integration, Python scripting</div>
                 </div>
                 <div class="skill-box">
                     <h4>Languages</h4>
-                    <div class="skill-list">English (C1 - Professional), German (B1 - Conversational), Marathi & Hindi
-                        (Native)</div>
+                    <div class="skill-list">English (C1 — professional), German (B1 — improving), Marathi &amp; Hindi
+                        (native). Valid German residence permit with work authorization.</div>
                 </div>
             </div>
         </div>
@@ -167,19 +185,22 @@
                 <div class="timeline-item reveal">
                     <div class="timeline-date">Aug 2023 — Dec 2023</div>
                     <div class="timeline-content">
-                        <h3>R&D Intern</h3>
-                        <p><strong>Saaketh Electrocircuits Pvt. Ltd., India</strong></p>
-                        <p>Programmed PIC18 microcontrollers in Embedded C for real-time battery voltage monitoring
-                            systems, achieving 99% measurement reliability for lifetime testing.</p>
+                        <h3>R&amp;D Intern</h3>
+                        <p><strong>Saaketh Electrocircuits Pvt. Ltd., Pune, India</strong></p>
+                        <p>Programmed a PIC18 microcontroller from scratch in Embedded C for a real-time battery voltage
+                            monitoring system, reaching 99% reliability in voltage status reporting. Applied
+                            test-driven validation to embedded control systems.</p>
                     </div>
                 </div>
                 <div class="timeline-item reveal">
-                    <div class="timeline-date">Previous Roles</div>
+                    <div class="timeline-date">Jun 2022 — Jan 2023</div>
                     <div class="timeline-content">
-                        <h3>R&D Intern</h3>
-                        <p><strong>PYI Technologies</strong></p>
-                        <p>Focused on Drone systems and PCB design. Developed schematics and layouts for educational
-                            drone kits, improving stability and performance.</p>
+                        <h3>R&amp;D Engineer</h3>
+                        <p><strong>PYI Technologies Pvt. Ltd., Pune, India</strong></p>
+                        <p>Led end-to-end development of an educational drone kit — system concept, electronics, PCB
+                            layout, firmware, prototype validation. Designed an automated sheet-metal thickness
+                            measurement device using strain gauges with error compensation for machine vibration.
+                            Managed multi-domain integration across mechanics, electronics, and software.</p>
                     </div>
                 </div>
             </div>
@@ -195,152 +216,199 @@
             </div>
 
             <div class="projects-grid">
-                <!-- Mission 1: CubeSat EPS -->
-                <div class="project-card reveal"
-                    onclick="window.open('https://github.com/pruthvirajshinde2468-source/CubeSat-EPS-Simulation', '_blank')">
+                <!-- Mission 1: CubeSat Mission Ops -->
+                <article class="project-card reveal">
                     <div class="project-info">
-                        <span class="project-category">Space Systems</span>
-                        <h3 class="project-title">CubeSat EPS Simulation + YAMCS</h3>
-                        <p class="project-desc">High-fidelity physics simulator integrated with YAMCS for real-time
-                            mission control operations.</p>
+                        <span class="project-category">Mission Operations</span>
+                        <h3 class="project-title">CubeSat Mission Operations Environment</h3>
+                        <p class="project-desc">End-to-end ground segment: pass scheduler on real MOVE-II TLE data,
+                            telemetry monitoring with anomaly detection tied to formal SOPs, a JSON-driven procedure
+                            executor, and a YAMCS mission database of EPS parameters, alarms, and commands.</p>
                         <div class="project-tags">
-                            <span>Python</span><span>YAMCS</span><span>Orbital Mechanics</span>
+                            <span>Python</span><span>YAMCS</span><span>Skyfield</span><span>Ops</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 2: Max-Q -->
-                <div class="project-card reveal"
-                    onclick="window.open('https://github.com/pruthvirajshinde2468-source/Max-Q-Survival-Analysis-Tool-', '_blank')">
+                <!-- Mission 2: CubeSat EPS -->
+                <article class="project-card reveal">
+                    <div class="project-info">
+                        <span class="project-category">Space Systems</span>
+                        <h3 class="project-title">CubeSat EPS Simulation</h3>
+                        <p class="project-desc">High-fidelity physics simulation of a CubeSat electrical power system —
+                            Li-ion battery modelling, orbital propagation, and autonomous power management logic,
+                            decomposed into modular testable subsystems.</p>
+                        <div class="project-tags">
+                            <span>Python</span><span>Power Systems</span><span>Orbital Mechanics</span>
+                        </div>
+                        <a class="project-link"
+                            href="https://github.com/pruthvirajshinde2468-source/CubeSat-EPS-Simulation"
+                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </article>
+
+                <!-- Mission 3: Max-Q -->
+                <article class="project-card reveal">
                     <div class="project-info">
                         <span class="project-category">Aerospace Engineering</span>
                         <h3 class="project-title">Max-Q Survival Analysis Tool</h3>
-                        <p class="project-desc">Evaluates rocket structural safety during transonic flight with USSA
-                            1976 atmospheric modeling.</p>
+                        <p class="project-desc">Rocket ascent simulation locating maximum dynamic pressure and its
+                            structural implications — USSA 1976, Mach-dependent drag, jet-stream wind model, four
+                            throttle strategies. Validated against published Falcon 9 Max-Q data.</p>
                         <div class="project-tags">
-                            <span>Physics</span><span>Streamlit</span><span>Analysis</span>
+                            <span>Python</span><span>NumPy</span><span>Streamlit</span>
                         </div>
+                        <a class="project-link"
+                            href="https://github.com/pruthvirajshinde2468-source/Max-Q-Survival-Analysis-Tool-"
+                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 3: Launch Optimizer -->
-                <div class="project-card reveal"
-                    onclick="window.open('https://github.com/pruthvirajshinde2468-source/launch-window-optimizer', '_blank')">
+                <!-- Mission 4: Launch Optimizer -->
+                <article class="project-card reveal">
                     <div class="project-info">
                         <span class="project-category">Mission Planning</span>
-                        <h3 class="project-title">Launch Window Optimizer</h3>
-                        <p class="project-desc">Multi-objective optimizer for rideshare missions, balancing delta-V and
-                            customer requirements.</p>
+                        <h3 class="project-title">Rideshare Launch Window Optimizer</h3>
+                        <p class="project-desc">Multi-objective optimizer serving CubeSat customers with different
+                            target orbits on one launch: Hohmann delta-V, inclination cost, J2 RAAN drift and sun angles
+                            for Andøya Space Center, plus deployment sequencing and collision avoidance.</p>
                         <div class="project-tags">
-                            <span>Optimization</span><span>Plotly</span><span>Astrodynamics</span>
+                            <span>Python</span><span>Skyfield</span><span>Streamlit</span><span>CI/CD</span>
                         </div>
+                        <a class="project-link"
+                            href="https://github.com/pruthvirajshinde2468-source/launch-window-optimizer"
+                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 4: TinyML -->
-                <div class="project-card reveal">
+                <!-- Mission 5: Digital Communication -->
+                <article class="project-card reveal">
                     <div class="project-info">
-                        <span class="project-category">Machine Learning</span>
-                        <h3 class="project-title">TinyML Anomaly Detector</h3>
-                        <p class="project-desc">Real-time vibration anomaly detection using PyTorch autoencoders
-                            deployed on ESP32.</p>
+                        <span class="project-category">Signal Processing</span>
+                        <h3 class="project-title">Digital Communication Link</h3>
+                        <p class="project-desc">Full link simulation with Hamming (7,4) error correction and QPSK/16-QAM
+                            over AWGN, including matched filtering, upsampling, and a GEO satellite path-loss model —
+                            evaluated by BER vs. SNR curves and constellation diagrams.</p>
                         <div class="project-tags">
-                            <span>PyTorch</span><span>C++</span><span>TinyML</span>
+                            <span>MATLAB</span><span>Python</span><span>Telecomm</span>
+                        </div>
+                        <a class="project-link"
+                            href="https://github.com/pruthvirajshinde2468-source/communication-system-simulation"
+                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </article>
+
+                <!-- Mission 6: Thermal Simulator -->
+                <article class="project-card reveal">
+                    <div class="project-info">
+                        <span class="project-category">Simulation &amp; Control</span>
+                        <h3 class="project-title">Thermal Network Simulator</h3>
+                        <p class="project-desc">Lumped-parameter thermal network tool for aerospace heat dissipation
+                            analysis — thermal nodes, conductances, and boundary conditions modelled as structured
+                            object-oriented elements.</p>
+                        <div class="project-tags">
+                            <span>Python</span><span>Thermal Dynamics</span><span>OOP</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 5: Battery Monitoring -->
-                <div class="project-card reveal">
+                <!-- Mission 7: Battery Monitoring -->
+                <article class="project-card reveal">
                     <div class="project-info">
                         <span class="project-category">Embedded Systems</span>
                         <h3 class="project-title">PIC18 Battery Diagnostic System</h3>
-                        <p class="project-desc">Real-time diagnostics for battery voltage monitoring using PIC18 MCU and
-                            7-segment display.</p>
+                        <p class="project-desc">Real-time battery voltage monitoring written from scratch in Embedded C
+                            on PIC18, with 99% reliable status reporting for lifetime testing.</p>
                         <div class="project-tags">
                             <span>Embedded C</span><span>PIC18</span><span>PCB</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 6: Wireless EV -->
-                <div class="project-card reveal">
+                <!-- Mission 8: Mini Drone -->
+                <article class="project-card reveal">
+                    <div class="project-info">
+                        <span class="project-category">Mechatronics</span>
+                        <h3 class="project-title">Educational Mini Drone Kit</h3>
+                        <p class="project-desc">Wi-Fi controlled drone kit with gyroscope, barometer, and accelerometer
+                            fusion, custom PCB layouts, and 3D CAD — flight stability improved 15% through iterative
+                            hardware-software co-design.</p>
+                        <div class="project-tags">
+                            <span>Arduino ATmega</span><span>SolidWorks</span><span>PCB</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Mission 9: Wireless EV -->
+                <article class="project-card reveal">
                     <div class="project-info">
                         <span class="project-category">Power Electronics</span>
                         <h3 class="project-title">Wireless EV Charging Optimization</h3>
-                        <p class="project-desc">Published research on improving WPT efficiency through schematic and
-                            electronic circuit refinement.</p>
+                        <p class="project-desc">Concept, schematic, and full circuit design in EasyEDA that improved
+                            wireless power transfer efficiency by 12%. Co-authored published research (ISBN
+                            9789334061840).</p>
                         <div class="project-tags">
-                            <span>Circuit Simulation</span><span>Research</span>
+                            <span>Circuit Design</span><span>EasyEDA</span><span>Publication</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 7: Mini Drone -->
-                <div class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Mechatronics</span>
-                        <h3 class="project-title">Educational Mini Drone</h3>
-                        <p class="project-desc">Wi-Fi controlled drone kit with custom PCB layouts and 3D CAD models for
-                            flight stability.</p>
-                        <div class="project-tags">
-                            <span>Arduino</span><span>SolidWorks</span><span>PCB</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mission 8: Thickness Device -->
-                <div class="project-card reveal">
+                <!-- Mission 10: Thickness Device -->
+                <article class="project-card reveal">
                     <div class="project-info">
                         <span class="project-category">Instrumentation</span>
                         <h3 class="project-title">Automated Thickness Measurement</h3>
-                        <p class="project-desc">Prototyped device using strain gauges and error-compensation algorithms
-                            for machine vibration noise removal.</p>
+                        <p class="project-desc">Sheet-metal thickness measurement device using strain gauges with
+                            error-compensation algorithms that cancel machine vibration noise.</p>
                         <div class="project-tags">
-                            <span>Strain Gauges</span><span>DAQ</span>
+                            <span>Strain Gauges</span><span>DAQ</span><span>Prototyping</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 9: Digital Communication -->
-                <div class="project-card reveal"
-                    onclick="window.open('https://github.com/pruthvirajshinde2468-source/communication-system-simulation', '_blank')">
+                <!-- Mission 11: Bird Deterrent -->
+                <article class="project-card reveal">
                     <div class="project-info">
-                        <span class="project-category">Signal Processing</span>
-                        <h3 class="project-title">Digital Communication Link</h3>
-                        <p class="project-desc">Simulation of QPSK/16-QAM modulation with Hamming (7,4) error correction
-                            for satellite links.</p>
+                        <span class="project-category">Computer Vision</span>
+                        <h3 class="project-title">Bird Deterrent Device</h3>
+                        <p class="project-desc">Non-harmful UV-light deterrent for solar/wind farms and power stations
+                            — concept and 3D model in Fusion 360 with ESP32-CAM object detection. Registered copyright
+                            (Diary No. 9515/2024-CO/L).</p>
                         <div class="project-tags">
-                            <span>MATLAB</span><span>Python</span><span>Telecomm</span>
+                            <span>ESP32-CAM</span><span>Fusion 360</span><span>Copyright</span>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 10: AI Finance -->
-                <div class="project-card reveal"
-                    onclick="window.open('https://github.com/pruthvirajshinde2468-source/Personal_Finance_advisor', '_blank')">
+                <!-- Mission 12: AI Finance -->
+                <article class="project-card reveal">
                     <div class="project-info">
-                        <span class="project-category">Software</span>
+                        <span class="project-category">AI &amp; Automation</span>
                         <h3 class="project-title">AI Finance Telegram Bot</h3>
-                        <p class="project-desc">Automated bot integrating financial APIs for real-time market insights
-                            and portfolio guidance.</p>
+                        <p class="project-desc">Telegram bot built on the Google Gemini API for financial analysis and
+                            user interaction, using prompt engineering and multi-agent design (AgentScope) in an agentic
+                            workflow architecture.</p>
                         <div class="project-tags">
-                            <span>Python</span><span>NLP</span><span>APIs</span>
+                            <span>Python</span><span>Gemini API</span><span>AgentScope</span>
                         </div>
+                        <a class="project-link"
+                            href="https://github.com/pruthvirajshinde2468-source/Personal_Finance_advisor"
+                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Mission 11: Thermal Simulator -->
-                <div class="project-card reveal">
+                <!-- Mission 13: Effi Cycle -->
+                <article class="project-card reveal">
                     <div class="project-info">
-                        <span class="project-category">Simulation & Control</span>
-                        <h3 class="project-title">Thermal Network Simulator</h3>
-                        <p class="project-desc">Lumped-parameter thermal network simulation for analyzing temperature distribution and heat transfer in complex systems.</p>
+                        <span class="project-category">Competition</span>
+                        <h3 class="project-title">Effi-Cycle Season 12 — SAE INDIA</h3>
+                        <p class="project-desc">Hybrid electric-manual cycle with optimized gear system and power
+                            transmission calculations. All-India Rank 14 with team "Phoenix Racing".</p>
                         <div class="project-tags">
-                            <span>Python</span><span>Thermal Dynamics</span><span>Analysis</span>
+                            <span>Powertrain</span><span>Design</span><span>Teamwork</span>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
@@ -355,14 +423,15 @@
 
             <div class="about-content">
                 <div class="about-text reveal">
-                    <p>I am always eager to collaborate on innovative projects that push the boundaries of aerospace
-                        technology, mechatronics, and autonomous systems. Whether you're looking for a dedicated
-                        researcher, a student assistant (HIWI) for your lab, or a teammate for a startup venture, let’s
-                        connect and build something extraordinary.</p>
+                    <p>I am looking for working-student, HiWi, internship, or master-thesis roles in space systems,
+                        GNC/AOCS, spacecraft software and AI, or mechatronics and embedded prototyping. Based in Bremen,
+                        available from October 2026, and open to relocating within Germany for the right role.</p>
                     <div class="hero-btns">
-                        <a href="mailto:pruthvi1@uni-bremen.de" class="btn btn-primary">Transmit Message <i
+                        <a href="mailto:pruthvirajshinde2468@gmail.com" class="btn btn-primary">Transmit Message <i
                                 class="fas fa-paper-plane"></i></a>
-                        <a href="https://linkedin.com/in/pruthviraj-shinde-331856372" target="_blank"
+                        <a href="./Pruthviraj_Shinde_CV.pdf" class="btn btn-outline" download><i
+                                class="fas fa-file-arrow-down"></i> Download CV</a>
+                        <a href="https://linkedin.com/in/pruthviraj-shinde-331856372" target="_blank" rel="noopener"
                             class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
                     </div>
                 </div>
@@ -371,16 +440,20 @@
                     <div class="skill-box">
                         <h4>Contact Detail</h4>
                         <div class="skill-list">
-                            <p><i class="fas fa-envelope"></i> pruthvirajshinde2468@gmail.com</p>
-                            <p><i class="fas fa-phone"></i> +49 176 80670004</p>
+                            <p><i class="fas fa-envelope"></i> <a
+                                    href="mailto:pruthvirajshinde2468@gmail.com">pruthvirajshinde2468@gmail.com</a></p>
+                            <p><i class="fas fa-phone"></i> <a href="tel:+4917680670004">+49 176 80670004</a></p>
                             <p><i class="fas fa-location-dot"></i> Bremen, Germany</p>
                         </div>
                     </div>
                     <div class="skill-box">
                         <h4>Digital Records</h4>
                         <div class="skill-list">
-                            <p><i class="fab fa-github"></i> github.com/pruthvirajshinde2468-source</p>
-                            <p><i class="fab fa-linkedin"></i> linkedin.com/in/pruthviraj-shinde</p>
+                            <p><i class="fab fa-github"></i> <a href="https://github.com/pruthvirajshinde2468-source"
+                                    target="_blank" rel="noopener">github.com/pruthvirajshinde2468-source</a></p>
+                            <p><i class="fab fa-linkedin"></i> <a
+                                    href="https://linkedin.com/in/pruthviraj-shinde-331856372" target="_blank"
+                                    rel="noopener">linkedin.com/in/pruthviraj-shinde</a></p>
                         </div>
                     </div>
                 </div>
@@ -390,7 +463,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 PRUTHVIRAJ SHINDE // MISSION CONTROL // M.SC. SPACE SCIENCE TECHNOLOGY</p>
+            <p>&copy; 2026 PRUTHVIRAJ SHINDE // MISSION CONTROL // M.SC. SPACE SCIENCE &amp; TECHNOLOGY</p>
         </div>
     </footer>
 

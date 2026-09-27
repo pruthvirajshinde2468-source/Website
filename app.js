@@ -20,26 +20,32 @@ function initStars() {
     }
 }
 
-function animateStars() {
+function drawStars(move) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#ffffff';
-    
+
     stars.forEach(star => {
         ctx.globalAlpha = star.opacity;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
         ctx.fill();
-        
+
+        if (!move) return;
         star.y -= star.speed;
         if (star.y < 0) star.y = canvas.height;
     });
-    
+}
+
+function animateStars() {
+    drawStars(true);
     requestAnimationFrame(animateStars);
 }
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 window.addEventListener('resize', initStars);
 initStars();
-animateStars();
+if (reduceMotion) drawStars(); else animateStars();
 
 // Navbar Scroll Effect
 const navbar = document.getElementById('navbar');
@@ -66,7 +72,9 @@ window.addEventListener('scroll', revealOnScroll);
 revealOnScroll(); // Initial check
 
 // 3D Card Tilt Effect
-const cards = document.querySelectorAll('.project-card');
+const cards = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion
+    ? document.querySelectorAll('.project-card')
+    : [];
 cards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
