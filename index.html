@@ -1,473 +1,478 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pruthviraj Shinde | Space Systems Engineer</title>
-    <meta name="description"
-        content="M.Sc. Space Science & Technology student at the University of Bremen and Mechatronics engineer — mission operations, spacecraft simulation, and embedded systems.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pruthviraj Shinde</title>
+<meta name="description" content="Space systems and mechatronics engineer. From a B.Tech in Pune to an M.Sc. in Space Science and Technology in Bremen, told as one scroll across the globe.">
+<meta property="og:title" content="Pruthviraj Shinde">
+<meta name="theme-color" content="#f2efe9">
+<meta property="og:description" content="From Pune to Bremen: mechatronics, embedded hardware and spacecraft software.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600..800&family=Schibsted+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One fixed stage (globe, cards, spirals) driven by a tall scroll track; the contact grid after it. */
+:root {
+  --bg: #f2efe9; --bg-glow: radial-gradient(60vw 50vh at 85% 10%, #ffd2b866, transparent 70%), radial-gradient(55vw 55vh at 5% 95%, #ffb3d166, transparent 70%);
+  --surface: #ebe5dc; --card: #fffdf9; --ink: #17181a; --muted: #5b5a58; --line: #e2d9cc;
+  --accent: #f04a1a; --accent-ink: #b8360f; --on-g: #fff;
+  --g1: linear-gradient(135deg, #ff7a2f, #ff2d6f); --g2: linear-gradient(135deg, #ffb547, #ff5a1f); --g3: linear-gradient(135deg, #ff2d6f, #8a2be2); --g4: linear-gradient(135deg, #1b1b1f, #4a2a3a);
+  --globe-surface: #ece5da; --globe-dot: #2a2422; --globe-glow: #ff4f1f; --globe-orbit: #ff2d6f;
+  --wide: "Archivo", "Arial Black", sans-serif; --text: "Schibsted Grotesk", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --r: 18px;
+  color-scheme: light;
+}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800;900&display=swap"
-        rel="stylesheet">
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg-glow), var(--bg); background-attachment: fixed; color: var(--ink); font: 400 16px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.g1 { background: var(--g1); } .g2 { background: var(--g2); } .g3 { background: var(--g3); } .g4 { background: var(--g4); }
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+.stage { position: fixed; inset: 0; overflow: hidden; }
+#globe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.track { height: 1710vh; position: relative; pointer-events: none; }
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="./style.css">
+/* top bar */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 16px max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); font: 500 12px/1 var(--mono); letter-spacing: .04em; pointer-events: none; }
+.bar__name, .bar__chapter:not(:empty) { padding: 8px 12px; border-radius: 999px; background: color-mix(in oklab, var(--bg) 88%, transparent); }
+.bar__name { font: 700 13px/1 var(--wide); font-stretch: 125%; text-transform: uppercase; letter-spacing: .06em; opacity: 0; }
+.bar__chapter { color: var(--muted); }
+.bar a { pointer-events: auto; text-decoration: none; padding: 13px 16px; border-radius: 999px; background: var(--g1); color: #fff; }
+.bar__right { display: flex; gap: 8px; }
+.bar a.bar__gh { display: flex; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); }
+.bar__gh .logo { width: 16px; height: 16px; }
+.box .logo { width: 30px; height: 30px; margin-bottom: auto; }
+.box { position: relative; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--g1); width: 0; z-index: 21; }
+
+
+/* intro */
+.intro { position: absolute; left: 0; right: 0; bottom: 10vh; text-align: center; padding: 0 20px; }
+.intro h1 { margin: 0; font: 800 clamp(30px, 5.4vw, 84px)/0.95 var(--wide); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--ink) 30%, var(--accent) 50%, var(--ink) 70%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
+@keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+.intro p { margin: 14px 0 0; font: 400 13px var(--mono); color: var(--muted); }
+.intro .cue { display: inline-block; margin-top: 18px; font: 500 12px var(--mono); animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 50% { transform: translateY(6px); } }
+
+/* chapter titles */
+.ch { position: absolute; left: max(24px, 4vw); top: 13vh; opacity: 0; padding: 12px 18px 14px; border-radius: var(--r); background: color-mix(in oklab, var(--bg) 88%, transparent); }
+.ch small { display: block; font: 500 12px var(--mono); color: var(--accent-ink); letter-spacing: .06em; text-transform: uppercase; }
+.ch h2 { margin: 6px 0 0; font: 800 clamp(28px, 4vw, 60px)/0.95 var(--wide); font-stretch: 125%; text-transform: uppercase; }
+.me { display: flex; gap: 12px; align-items: center; margin-top: 14px; max-width: 360px; }
+.me img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; flex: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent); }
+.me p { margin: 0; font-size: 14px; line-height: 1.45; }
+
+/* cards */
+.deck { position: absolute; display: grid; gap: 12px; }
+.deck--in { right: max(24px, 4vw); top: 50%; transform: translateY(-50%); width: min(400px, 34vw); }
+.deck--de { right: max(24px, 4vw); top: 84px; width: min(900px, 60vw); grid-template-columns: 1fr 1fr; gap: 16px; }
+.deck--de .card.scene .card__body { padding: 18px 22px 20px; min-height: 170px; }
+.deck--de .card h3 { font-size: 22px; }
+.deck--de .card p { font-size: 14.5px; }
+.deck--de .card__k, .deck--de .card__at { font-size: 12.5px; }
+.deck--de .card:first-child { grid-column: 1 / -1; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: 0 22px 50px -26px rgba(0,0,0,.45);
+  opacity: 0; will-change: transform, opacity; pointer-events: none; }
+.card.on { pointer-events: auto; }
+.card__body { padding: 14px 18px 16px; }
+.viz { display: block; width: 100%; height: 76px; color: var(--on-g); }
+.card__k { font: 500 11px var(--mono); color: var(--accent-ink); letter-spacing: .05em; text-transform: uppercase; }
+.card h3, .detail h3 { margin: 4px 0 2px; font: 600 18px/1.2 var(--text); letter-spacing: -0.01em; }
+.card__at { font-size: 13px; color: var(--muted); }
+.card p, .detail p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { font: 400 11px var(--mono); padding: 4px 8px; border-radius: 999px; background: var(--surface); }
+.card a.go, .detail a.go { display: inline-block; margin-top: 8px; font: 500 12px var(--mono); color: var(--accent-ink); }
+
+/* scene cards: the animated scene fills the card; the words sit on a dark fade over it */
+.card.scene { position: relative; color: #fff; border-color: transparent; }
+.card.scene.g1 { background: var(--g1); } .card.scene.g2 { background: var(--g2); } .card.scene.g3 { background: var(--g3); } .card.scene.g4 { background: var(--g4); }
+.card.scene .viz { position: absolute; inset: 0; width: 100%; height: 100%; color: #fff; }
+.card.scene .card__body { position: relative; background: linear-gradient(100deg, rgba(8,8,12,.55) 0%, rgba(8,8,12,.34) 50%, rgba(8,8,12,0) 85%); padding: 18px 20px 20px; }
+.card.scene .card__k, .card.scene .card__at { color: rgba(255,255,255,.82); }
+.card.scene h3, .card.scene a.go { color: #fff; }
+.card.scene p { max-width: 34ch; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.card.scene .tags span { background: rgba(255,255,255,.16); }
+.pulse { stroke-dasharray: 8 40; animation: pulse 1.8s linear infinite; }
+@keyframes pulse { to { stroke-dashoffset: -96; } }
+.streak { stroke-dasharray: 30 80; animation: streak .9s linear infinite; }
+@keyframes streak { to { stroke-dashoffset: 110; } }
+/* the small animations inside the card headers, each drawn from that card's own work */
+.viz .ln { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.viz .soft { opacity: .45; }
+.viz .fill { fill: currentColor; }
+.spin { animation: spin 7s linear infinite; transform-box: fill-box; transform-origin: center; }
+.spin.rev { animation-direction: reverse; animation-duration: 5s; }
+.spin.fast { animation-duration: .35s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.draw { stroke-dasharray: 420; animation: draw 3.2s ease-in-out infinite; }
+@keyframes draw { from { stroke-dashoffset: 420; } 70%, to { stroke-dashoffset: 0; } }
+.blink { animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+.grow { transform-box: fill-box; transform-origin: bottom; animation: grow 2.8s ease-out infinite; }
+@keyframes grow { from { transform: scaleY(.1); } 40%, to { transform: scaleY(1); } }
+.charge { transform-box: fill-box; transform-origin: left; animation: charge 3s ease-in-out infinite; }
+@keyframes charge { from { transform: scaleX(.15); } 70%, to { transform: scaleX(1); } }
+
+/* background project chips */
+.chips .chip { position: absolute; color: var(--ink); cursor: pointer; pointer-events: none; transition: border-color .2s, background-color .2s; left: 0; top: 0; font: 500 12px var(--mono); padding: 7px 12px; border-radius: 999px; border: 1px dashed color-mix(in oklab, var(--ink) 35%, transparent);
+  background: color-mix(in oklab, var(--bg) 92%, transparent); opacity: 0; white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+.chips .chip.on { pointer-events: auto; }
+.chips .chip:hover, .chips .chip[aria-expanded="true"] { border-style: solid; border-color: var(--accent); background: var(--card); }
+.chips .chip::after { content: "+"; font-weight: 600; color: var(--accent-ink); }
+.chips svg { width: 54px; height: 18px; }
+/* detail card that pops out of a project chip */
+.detail { position: absolute; z-index: 15; width: min(380px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); }
+.detail[hidden] { display: none; }
+.detail__top { height: 64px; position: relative; }
+.detail__top b { position: absolute; left: 18px; bottom: 10px; font: 800 13px var(--wide); font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; color: var(--on-g); }
+.detail__x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.25); color: var(--on-g); font: 600 18px/1 var(--text); cursor: pointer; }
+.detail .card__body { padding: 14px 18px 18px; }
+.chips path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 80; animation: chip 3s linear infinite; }
+@keyframes chip { from { stroke-dashoffset: 80; } to { stroke-dashoffset: -80; } }
+
+/* spirals: skill cards winding down a helix */
+.spiral { position: absolute; inset: 0; opacity: 0; pointer-events: none; perspective: 1300px; perspective-origin: 50% 40%; }
+.ring { position: absolute; left: 50%; top: 40%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-24deg) rotateZ(-14deg); }
+.spiral__t { position: absolute; left: 0; top: 0; width: max-content; transform: translate(-50%, -50%) rotateZ(14deg) rotateX(24deg); text-align: center; z-index: 1; padding: 18px 26px; border-radius: 24px; background: color-mix(in oklab, var(--bg) 80%, transparent); }
+.spiral__t small { font: 500 12px var(--mono); color: var(--accent-ink); text-transform: uppercase; letter-spacing: .06em; }
+.spiral__t h2 { margin: 8px 0 0; font: 800 clamp(30px, 4.6vw, 72px)/0.95 var(--wide); font-stretch: 125%; text-transform: uppercase; }
+.sc { position: absolute; left: 0; top: 0; width: clamp(170px, 15vw, 220px); height: clamp(150px, 13vw, 190px); display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px; border-radius: 14px; will-change: transform, opacity; color: var(--on-g); box-shadow: 0 20px 40px -22px rgba(0,0,0,.5); }
+.sc b { display: block; font: 800 clamp(16px, 1.5vw, 21px)/1.1 var(--wide); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em; }
+.sc span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; opacity: .92; }
+
+/* flight label */
+.flight { position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%); font: 500 13px var(--mono); opacity: 0; background: var(--g1); color: #fff; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+
+/* finale */
+.finale { position: relative; z-index: 5; overflow: clip; min-height: 100vh; padding: 14vh max(20px, 4vw) 12vh; display: grid; align-content: center; }
+.finale h2 { margin: 0 0 24px; font: 800 clamp(30px, 4.4vw, 68px)/0.95 var(--wide); font-stretch: 125%; text-transform: uppercase; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 1180px; margin: 0 auto; width: 100%; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; min-width: 0;
+  box-shadow: 0 22px 44px -26px rgba(0,0,0,.45); will-change: transform, opacity; transition: box-shadow .2s, translate .2s; }
+.box.g1 { background: var(--g1); } .box.g2 { background: var(--g2); } .box.g3 { background: var(--g3); } .box.g4 { background: var(--g4); }
+.box.g1, .box.g2, .box.g3, .box.g4 { color: var(--on-g); border-color: transparent; }
+.box.g1 small, .box.g2 small, .box.g3 small, .box.g4 small, .box.g1 span, .box.g2 span, .box.g3 span, .box.g4 span { color: inherit; opacity: .85; }
+a.box:hover { translate: 0 -3px; box-shadow: 0 28px 50px -24px rgba(0,0,0,.55); }
+.box small { font: 500 11px var(--mono); color: var(--accent-ink); text-transform: uppercase; letter-spacing: .05em; }
+.box strong { font: 600 20px/1.2 var(--text); overflow-wrap: anywhere; }
+.box span { font-size: 14px; color: var(--muted); }
+.box--form { grid-column: span 2; grid-row: span 2; }
+.box--half { grid-column: span 2; }
+form { display: grid; gap: 10px; margin-top: 4px; }
+label { display: grid; gap: 4px; font: 500 12px var(--mono); }
+input, textarea { font: 400 15px var(--text); padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+textarea { min-height: 96px; resize: vertical; }
+button.send { font: 600 15px var(--text); padding: 12px 18px; border: 0; border-radius: 12px; background: var(--g1); color: #fff; cursor: pointer; justify-self: start; }
+.hp { position: absolute; left: -9999px; }
+.form-status { margin: 0; font: 500 13px var(--mono); min-height: 1.4em; }
+.form-status.ok { color: #1f8a4c; } .form-status.err { color: #c8260c; }
+.copy { font: 600 13px var(--text); border: 0; border-radius: 10px; padding: 10px 12px; margin-top: auto; align-self: start; cursor: pointer; background: rgba(255,255,255,.22); color: inherit; }
+.foot { text-align: center; font: 400 12px var(--mono); color: var(--muted); margin-top: 28px; }
+
+@media (max-width: 860px) {
+  .deck--in, .deck--de { left: 16px; right: 16px; width: auto; top: auto; bottom: 64px; transform: none; display: block; height: 0; }
+  .deck .card { position: absolute; left: 0; right: 0; bottom: 0; }
+  .viz { height: 56px; }
+  .ch { top: 64px; }
+  .me img { width: 44px; height: 44px; } .me p { font-size: 13px; } .me { margin-top: 8px; }
+  .chips .chip { font-size: 11px; }
+  .detail { left: 16px !important; right: 16px; top: auto !important; bottom: 72px; width: auto; }
+  .chips svg { display: none; }
+  .sc { width: 140px; height: 130px; padding: 11px 13px; }
+  .sc span { font-size: 11.5px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .box--form, .box--half { grid-column: 1 / -1; grid-row: auto; }
+  .bar__chapter { display: none; }
+  .bar__gh span { display: none; }
+  .bar__name { font-size: 10.5px; letter-spacing: .03em; white-space: nowrap; }
+}
+@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .intro .cue, .intro h1, .chips path, .spin, .draw, .blink, .bob, .grow, .charge, .pulse, .streak { animation: none; } }
+</style>
 </head>
-
 <body>
-    <canvas id="starfield" aria-hidden="true"></canvas>
+<div class="progress" id="progress"></div>
+<header class="bar">
+  <span class="bar__name" id="barName">Pruthviraj Shinde</span>
+  <span class="bar__chapter" id="chapter"></span>
+  <span class="bar__right"><a class="bar__gh" href="https://github.com/pruthvirajshinde2468-source" target="_blank" rel="noopener" aria-label="GitHub"><svg class="logo" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="#contact">Contact</a></span>
+</header>
 
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo">PRUTHVI<span>RAJ</span></a>
-            <ul class="nav-links">
-                <li><a href="#summary">Summary</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#expertise">Expertise</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Missions</a></li>
-                <li><a href="#contact">Collaborate</a></li>
-            </ul>
-        </div>
-    </nav>
+<div class="stage" id="stage">
+  <canvas id="globe" aria-hidden="true"></canvas>
 
-    <header class="hero" id="home">
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-content">
-            <span class="mission-tag">Open to Working Student / HiWi / Intern roles</span>
-            <h1 class="hero-title">
-                <span class="gradient-text">Building the future</span><br>
-                of space systems.
-            </h1>
-            <p class="hero-desc">
-                M.Sc. Space Science &amp; Technology student at the University of Bremen and Mechatronics engineer.
-                Mission operations, spacecraft simulation, and the embedded hardware underneath it.
-            </p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn btn-primary">View Missions <i class="fas fa-chevron-right"></i></a>
-                <a href="./Pruthviraj_Shinde_CV.pdf" class="btn btn-outline" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
-                <a href="#contact" class="btn btn-outline">Initialize Contact</a>
-            </div>
-            <ul class="hero-stats">
-                <li><strong>M.Sc.</strong><span>Space Science &amp; Tech, Bremen</span></li>
-                <li><strong>2 yrs</strong><span>R&amp;D: embedded &amp; drones</span></li>
-                <li><strong>YAMCS</strong><span>Mission control &amp; telemetry</span></li>
-                <li><strong>EN C1 / DE B1</strong><span>Bremen, Germany</span></li>
-            </ul>
-        </div>
-    </header>
+  <div class="intro" id="intro">
+    <h1>Pruthviraj Shinde</h1>
+    <p>Mechatronics engineer. Space systems student in Bremen.</p>
+    <span class="cue">Scroll to begin ↓</span>
+  </div>
 
-    <!-- 1) Profile Summary -->
-    <section id="summary">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-num">01 // PROFILE SUMMARY</span>
-                <h2 class="section-title">Building the Hardware and Software That Reaches Space.</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text reveal">
-                    <p>I am a Mechatronics engineer turned Space Science researcher — someone who spent years learning
-                        how physical systems and digital intelligence have to work together before anything leaves the
-                        ground.</p>
-                    <p>My work spans two worlds at once. On one side: embedded systems, sensor integration, PCB design,
-                        and microcontroller firmware — the hardware that makes a system real. On the other:
-                        high-fidelity simulation, trajectory optimization, mission operations, and telemetry anomaly
-                        detection — the software that makes it smart. I do not treat these as separate disciplines; they
-                        are two halves of the same engineering problem.</p>
-                    <p>Currently pursuing my <strong>M.Sc. in Space Science and Technology at the University of
-                            Bremen</strong>, turning that perspective into tools, simulations, and systems that matter —
-                        and looking for a working-student, HiWi, internship, or master-thesis role where they are
-                        needed.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="chips" id="chipsIN">
+    <button class="chip" type="button" data-d="drone" aria-expanded="false">Mini drone kit · +15% flight stability</button>
+    <button class="chip" type="button" data-d="ev" aria-expanded="false">Wireless EV charging · +12% efficiency</button>
+    <button class="chip" type="button" data-d="bird" aria-expanded="false">Bird deterrent · ESP32-CAM</button>
+    <button class="chip" type="button" data-d="effi" aria-expanded="false">Effi-Cycle · SAE India rank 14</button>
+    <button class="chip" type="button" data-d="gauge" aria-expanded="false">Thickness gauge · strain gauges</button>
+    <button class="chip" type="button" data-d="paper" aria-expanded="false">Paper · ISBN 9789334061840</button>
+  </div>
+  <div class="chips" id="chipsDE">
+    <button class="chip" type="button" data-d="comm" aria-expanded="false"><svg viewBox="0 0 54 18"><path d="M0 9 Q7 1 13 9 T27 9 T40 9 T54 9"/></svg>Digital comm link · QPSK, 16-QAM</button>
+    <button class="chip" type="button" data-d="thermal" aria-expanded="false"><svg viewBox="0 0 54 18"><path d="M0 16 L12 4 L20 12 L32 2 L42 10 L54 6"/></svg>Thermal network simulator</button>
+    <button class="chip" type="button" data-d="ber" aria-expanded="false"><svg viewBox="0 0 54 18"><path d="M0 14 C14 14 18 2 27 2 S40 14 54 14"/></svg>BER against SNR</button>
+    <button class="chip" type="button" data-d="yamcs" aria-expanded="false"><svg viewBox="0 0 54 18"><path d="M0 9 H10 L14 2 L18 16 L22 9 H54"/></svg>Telemetry limits in YAMCS</button>
+    <button class="chip" type="button" data-d="bot" aria-expanded="false">Finance bot · Gemini + AgentScope</button>
+    <button class="chip" type="button" data-d="tle" aria-expanded="false">TLE propagation · Skyfield</button>
+  </div>
 
-    <!-- 2) Education -->
-    <section id="education">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-num">02 // ACADEMIC FOUNDATION</span>
-                <h2 class="section-title">Education Path.</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-date">Oct 2024 — Present</div>
-                    <div class="timeline-content">
-                        <h3>M.Sc. Space Science &amp; Technology</h3>
-                        <p><strong>University of Bremen, Germany</strong></p>
-                        <p>Coursework: object-oriented Python, satellite communication systems, sensors and measurement
-                            techniques, space electronics (Verilog-based digital design). Focus: spacecraft subsystem
-                            design, simulation-based modelling, and digital engineering tools.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-date">Aug 2020 — Jul 2024</div>
-                    <div class="timeline-content">
-                        <h3>B.Tech in Mechatronics Engineering</h3>
-                        <p><strong>Symbiosis Skills and Professional University, Pune, India</strong></p>
-                        <p>Final grade <strong>8.5 / 10</strong>. Integration of mechanical, electronic, and software
-                            systems; control systems design; embedded architecture; prototyping and validation.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="ch" id="chIN"><small>Chapter 1 · India · 2020–2024</small><h2>Pune</h2>
+    <div class="me"><img src="me.jpg" alt="Pruthviraj Shinde" width="64" height="64"><p>Hi, I'm Pruthviraj. Born and brought up in India; Pune is where I learned to build things.</p></div>
+  </div>
+  <div class="deck deck--in" id="deckIN">
+    <article class="card scene g1">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".28"><path class="ln" d="M0 268 H150 L172 246 H400 M0 32 H190 L212 54 H400"/><circle class="fill" cx="150" cy="268" r="4"/><circle class="fill" cx="212" cy="54" r="4"/></g>
+  <g transform="translate(226 118)"><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="9s" repeatCount="indefinite"/><circle class="ln" r="30" stroke-width="10" stroke-dasharray="7 6"/><circle class="ln" r="12"/><path class="ln" d="M-12 0 H12 M0 -12 V12"/></g></g>
+  <g transform="translate(268 86)"><g><animateTransform attributeName="transform" type="rotate" values="360;0" dur="6s" repeatCount="indefinite"/><circle class="ln" r="19" stroke-width="8" stroke-dasharray="5 5"/><circle class="ln" r="7"/></g></g>
+  <g transform="translate(322 238)">
+    <ellipse rx="62" ry="13" class="fill" opacity=".2"/>
+    <path class="fill" opacity=".9" d="M-38 0 V-22 Q-38 -30 -30 -30 H30 Q38 -30 38 -22 V0 Z"/>
+    <g><animateTransform attributeName="transform" type="rotate" values="-22 0 -30;14 0 -30;-22 0 -30" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+      <rect x="-11" y="-126" width="22" height="100" rx="11" class="fill" opacity=".85"/><circle cy="-30" r="15" class="ln" stroke-width="3"/>
+      <g transform="translate(0 -122)"><g><animateTransform attributeName="transform" type="rotate" values="-40;12;-40" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        <rect x="-9" y="-9" width="88" height="18" rx="9" class="fill" opacity=".7"/><circle r="13" class="ln" stroke-width="3"/>
+        <g transform="translate(84 0)"><path class="ln" stroke-width="3" d="M0 -6 L16 -16 M0 6 L16 16"/><circle class="fill blink" cx="22" cy="0" r="3"/></g>
+      </g></g>
+    </g>
+  </g></svg>
+      <div class="card__body">
+        <div class="card__k">Bachelor's · 2020–2024</div>
+        <h3>B.Tech Mechatronics Engineering</h3>
+        <div class="card__at">Symbiosis Skills and Professional University, Pune</div>
+        <p>Mechanics, electronics and software as one system: control design, embedded architecture, prototyping and validation. Final grade 8.5 / 10.</p>
+        <div class="tags"><span>Control systems</span><span>Embedded</span><span>CAD</span></div>
+      </div>
+    </article>
+    <article class="card scene g2">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g opacity=".3"><path class="ln draw" d="M0 90 Q60 70 120 92 M0 140 Q70 120 140 140 M10 200 Q70 184 130 204"/></g>
+  <g transform="translate(286 226)"><ellipse rx="96" ry="14" class="fill" opacity=".18"><animateTransform attributeName="transform" type="scale" values="1;.86;1" dur="2.6s" repeatCount="indefinite"/></ellipse></g>
+  <g transform="translate(286 138)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="2.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+    <path class="ln" stroke-width="7" opacity=".95" d="M-84 -26 L84 26 M-84 26 L84 -26"/>
+    <g transform="translate(-84 -26)"><path class="fill" opacity=".9" d="M-7 0 V14 H7 V0 Z"/><g transform="scale(1 .32)"><circle r="40" class="fill" opacity=".14"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur=".28s" repeatCount="indefinite"/><path class="ln" stroke-width="5" d="M-38 0 H38"/></g></g><circle r="5" class="fill"/></g><g transform="translate(84 26)"><path class="fill" opacity=".9" d="M-7 0 V14 H7 V0 Z"/><g transform="scale(1 .32)"><circle r="40" class="fill" opacity=".14"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur=".28s" repeatCount="indefinite"/><path class="ln" stroke-width="5" d="M-38 0 H38"/></g></g><circle r="5" class="fill"/></g><g transform="translate(-84 26)"><path class="fill" opacity=".9" d="M-7 0 V14 H7 V0 Z"/><g transform="scale(1 .32)"><circle r="40" class="fill" opacity=".14"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur=".28s" repeatCount="indefinite"/><path class="ln" stroke-width="5" d="M-38 0 H38"/></g></g><circle r="5" class="fill"/></g><g transform="translate(84 -26)"><path class="fill" opacity=".9" d="M-7 0 V14 H7 V0 Z"/><g transform="scale(1 .32)"><circle r="40" class="fill" opacity=".14"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur=".28s" repeatCount="indefinite"/><path class="ln" stroke-width="5" d="M-38 0 H38"/></g></g><circle r="5" class="fill"/></g>
+    <path class="fill" d="M-34 -6 Q-34 -22 -16 -22 H16 Q34 -22 34 -6 V8 Q34 20 18 20 H-18 Q-34 20 -34 8 Z"/>
+    <path d="M-26 -4 H26" stroke="#000" stroke-opacity=".25" stroke-width="3"/>
+    <circle cx="0" cy="22" r="8" fill="#000" fill-opacity=".35"/><circle cx="0" cy="22" r="3" class="fill"/>
+    <circle class="blink" cx="24" cy="-12" r="3" fill="#7dffb0"/>
+  </g></g></svg>
+      <div class="card__body">
+        <div class="card__k">R&amp;D engineer · Jun 2022 – Jan 2023</div>
+        <h3>PYI Technologies, Pune</h3>
+        <div class="card__at">Educational drones and instrumentation</div>
+        <p>Led a drone kit from concept to electronics, PCB, firmware and a flying prototype. Built a sheet-metal thickness gauge on strain gauges that cancels machine vibration.</p>
+        <div class="tags"><span>PCB</span><span>Firmware</span><span>Sensor fusion</span></div>
+      </div>
+    </article>
+    <article class="card scene g3">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M200 206 L318 150 L398 192 L280 252 Z" class="fill" opacity=".18"/><path d="M200 206 L318 150 L398 192 L280 252 Z" class="ln" opacity=".7"/>
+  <path d="M200 206 V214 L280 260 V252 Z M280 252 V260 L398 200 V192 Z" class="fill" opacity=".32"/>
+  <path d="M268 196 L310 176 L340 192 L298 212 Z" fill="#000" fill-opacity=".45"/>
+  <path class="ln" opacity=".8" d="M274 193 l-6 3 M304 209 l6 3"/><path class="ln" opacity=".8" d="M282 189 l-6 3 M312 205 l6 3"/><path class="ln" opacity=".8" d="M290 185 l-6 3 M320 201 l6 3"/><path class="ln" opacity=".8" d="M298 181 l-6 3 M328 197 l6 3"/><path class="ln" opacity=".8" d="M306 177 l-6 3 M336 193 l6 3"/>
+  <text x="290" y="199" font-size="9" font-family="IBM Plex Mono, monospace" fill="#fff" opacity=".8" transform="rotate(-25 290 199)">PIC18</text>
+  <path class="ln pulse" d="M214 206 L250 189 L268 198"/><path class="ln pulse" d="M340 192 L372 176 L388 184" style="animation-delay:-.6s"/><path class="ln pulse" d="M298 212 L320 223 L352 207" style="animation-delay:-1.2s"/>
+  <g transform="translate(296 34)">
+    <rect x="0" y="8" width="56" height="96" rx="12" class="ln" stroke-width="3"/><rect x="18" y="0" width="20" height="9" rx="3" class="fill"/>
+    <rect x="7" y="15" width="42" height="82" rx="7" class="fill" opacity=".85"><animate attributeName="height" values="12;82;82" keyTimes="0;.7;1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="y" values="85;15;15" keyTimes="0;.7;1" dur="3.4s" repeatCount="indefinite"/></rect>
+    <path d="M30 40 L20 60 H32 L24 80" stroke="#000" stroke-opacity=".4" stroke-width="3" fill="none"/>
+  </g>
+  <path class="ln draw" opacity=".5" d="M0 120 Q20 100 40 120 T80 120 T120 120 T160 120 T200 120"/></svg>
+      <div class="card__body">
+        <div class="card__k">R&amp;D internship · Aug – Dec 2023</div>
+        <h3>Saaketh Electrocircuits, Pune</h3>
+        <div class="card__at">Battery test systems</div>
+        <p>Wrote a real-time battery voltage monitor on a PIC18 from scratch in Embedded C, validated test-first, with 99% reliable status reports.</p>
+        <div class="tags"><span>Embedded C</span><span>PIC18</span><span>Testing</span></div>
+      </div>
+    </article>
+  </div>
 
-    <!-- 3) Expertise / Skills -->
-    <section id="expertise">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-num">03 // TECHNICAL ARSENAL</span>
-                <h2 class="section-title">Expertise &amp; Skills.</h2>
-            </div>
-            <div class="skills-grid reveal">
-                <div class="skill-box">
-                    <h4>Mission Operations &amp; Control</h4>
-                    <div class="skill-list">YAMCS (mission database, alarms, commands), ground station scheduling,
-                        telemetry monitoring, anomaly detection, SOP development &amp; procedure automation</div>
-                </div>
-                <div class="skill-box">
-                    <h4>Orbital Mechanics &amp; Mission Analysis</h4>
-                    <div class="skill-list">Hohmann transfers, inclination changes, RAAN drift &amp; J2 perturbation,
-                        TLE propagation (Skyfield), delta-V budgeting, launch window optimization, Max-Q analysis</div>
-                </div>
-                <div class="skill-box">
-                    <h4>Spacecraft Systems &amp; Simulation</h4>
-                    <div class="skill-list">EPS simulation, Li-ion battery modelling, thermal networks, satellite
-                        communication links, Monte Carlo methods, parametric modelling</div>
-                </div>
-                <div class="skill-box">
-                    <h4>Embedded &amp; Hardware</h4>
-                    <div class="skill-list">Embedded C, PIC18, STM32, Arduino ATmega, ESP32, sensor integration &amp;
-                        fusion, PCB design (KiCAD, EasyEDA), Verilog (basics)</div>
-                </div>
-                <div class="skill-box">
-                    <h4>Programming &amp; Data</h4>
-                    <div class="skill-list">Python (advanced, OOP), MATLAB/Simulink, NumPy, SciPy, Pandas, Pydantic,
-                        Streamlit, Matplotlib, Git/GitHub/GitLab CI-CD</div>
-                </div>
-                <div class="skill-box">
-                    <h4>Systems Engineering &amp; CAD</h4>
-                    <div class="skill-list">Systems decomposition, requirements analysis, V-model lifecycle, SolidWorks,
-                        Fusion 360, LaTeX (Overleaf), automated PDF reporting</div>
-                </div>
-                <div class="skill-box">
-                    <h4>AI, LLMs &amp; Automation</h4>
-                    <div class="skill-list">Prompt engineering, agentic workflow design, AgentScope multi-agent
-                        framework, Gemini API, REST API integration, Python scripting</div>
-                </div>
-                <div class="skill-box">
-                    <h4>Languages</h4>
-                    <div class="skill-list">English (C1 — professional), German (B1 — improving), Marathi &amp; Hindi
-                        (native). Valid German residence permit with work authorization.</div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="spiral" id="spiralIN" aria-hidden="true">
+    <div class="ring">
+    <div class="spiral__t"><small>India, in one turn</small><h2>Four years<br>in Pune</h2></div>
+    <div class="sc g1"><b>8.5 / 10</b><span>B.Tech final grade, SSPU Pune</span></div>
+    <div class="sc g4"><b>Embedded C</b><span>PIC18 battery monitor, written from scratch</span></div>
+    <div class="sc g2"><b>PCB design</b><span>Drone kit boards in KiCad and EasyEDA</span></div>
+    <div class="sc g3"><b>Sensor fusion</b><span>Gyro, barometer and accelerometer on the drone</span></div>
+    <div class="sc g1"><b>+15%</b><span>Flight stability after hardware and software rounds</span></div>
+    <div class="sc g4"><b>Strain gauges</b><span>A thickness gauge that cancels machine vibration</span></div>
+    <div class="sc g2"><b>ESP32-CAM</b><span>Object detection in the bird deterrent</span></div>
+    <div class="sc g3"><b>+12%</b><span>Wireless EV charging efficiency, in EasyEDA</span></div>
+    <div class="sc g1"><b>1 paper</b><span>Co-author, ISBN 9789334061840</span></div>
+    <div class="sc g4"><b>1 copyright</b><span>Diary No. 9515/2024-CO/L</span></div>
+    <div class="sc g2"><b>Rank 14</b><span>SAE India Effi-Cycle, team Phoenix Racing</span></div>
+    <div class="sc g3"><b>3D CAD</b><span>SolidWorks and Fusion 360 for frames and housings</span></div>
+    </div>
+  </div>
 
-    <!-- 4) Professional Experience -->
-    <section id="experience">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-num">04 // PROFESSIONAL JOURNEY</span>
-                <h2 class="section-title">Experience.</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-date">Aug 2023 — Dec 2023</div>
-                    <div class="timeline-content">
-                        <h3>R&amp;D Intern</h3>
-                        <p><strong>Saaketh Electrocircuits Pvt. Ltd., Pune, India</strong></p>
-                        <p>Programmed a PIC18 microcontroller from scratch in Embedded C for a real-time battery voltage
-                            monitoring system, reaching 99% reliability in voltage status reporting. Applied
-                            test-driven validation to embedded control systems.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal">
-                    <div class="timeline-date">Jun 2022 — Jan 2023</div>
-                    <div class="timeline-content">
-                        <h3>R&amp;D Engineer</h3>
-                        <p><strong>PYI Technologies Pvt. Ltd., Pune, India</strong></p>
-                        <p>Led end-to-end development of an educational drone kit — system concept, electronics, PCB
-                            layout, firmware, prototype validation. Designed an automated sheet-metal thickness
-                            measurement device using strain gauges with error compensation for machine vibration.
-                            Managed multi-domain integration across mechanics, electronics, and software.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="detail" id="detail" role="dialog" aria-modal="false" aria-labelledby="detail-h" hidden>
+    <div class="detail__top" id="detailTop"><b id="detailK"></b><button class="detail__x" type="button" id="detailX" aria-label="Close">×</button></div>
+    <div class="card__body"><h3 id="detail-h"></h3><p id="detailP"></p><div class="tags" id="detailT"></div><a class="go" id="detailL" target="_blank" rel="noopener" hidden>Code on GitHub ↗</a></div>
+  </div>
 
-    <!-- 5) List all projects -->
-    <section id="projects">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-num">05 // ALL MISSIONS</span>
-                <h2 class="section-title">Complete Project Log.</h2>
-            </div>
+  <div class="flight" id="flight">Pune → Bremen · 6,700 km · Oct 2024</div>
 
-            <div class="projects-grid">
-                <!-- Mission 1: CubeSat Mission Ops -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Mission Operations</span>
-                        <h3 class="project-title">CubeSat Mission Operations Environment</h3>
-                        <p class="project-desc">End-to-end ground segment: pass scheduler on real MOVE-II TLE data,
-                            telemetry monitoring with anomaly detection tied to formal SOPs, a JSON-driven procedure
-                            executor, and a YAMCS mission database of EPS parameters, alarms, and commands.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>YAMCS</span><span>Skyfield</span><span>Ops</span>
-                        </div>
-                    </div>
-                </article>
+  <div class="ch" id="chDE"><small>Chapter 2 · Germany · 2024–now</small><h2>Bremen</h2></div>
+  <div class="deck deck--de" id="deckDE">
+    <article class="card scene g3">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(300 176)">
+    <circle r="78" class="fill" opacity=".16"/><circle r="78" class="ln" opacity=".5"/><circle r="92" class="ln" opacity=".15" stroke-width="8"/>
+    <path class="ln" opacity=".35" d="M-70 -20 Q-20 -40 30 -22 T74 -8 M-60 30 Q-10 10 40 26"/>
+    <g transform="translate(-24 -74)"><path class="fill" d="M-10 0 H10 L6 -8 H-6 Z"/><path class="ln" d="M0 -8 Q-12 -20 -4 -30 M0 -8 Q12 -20 4 -30"/>
+      <circle cy="-26" r="6" class="ln"><animate attributeName="r" values="6;40" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle></g>
+    <ellipse rx="150" ry="44" class="ln" opacity=".45" transform="rotate(-14)"/>
+    <g transform="rotate(-14)"><g><animateMotion dur="6s" repeatCount="indefinite" path="M150 0 A150 44 0 1 1 -150 0 A150 44 0 1 1 150 0"/>
+      <rect x="-8" y="-8" width="16" height="16" rx="2" class="fill"/><rect x="-30" y="-5" width="18" height="10" class="fill" opacity=".7"/><rect x="12" y="-5" width="18" height="10" class="fill" opacity=".7"/>
+      <path d="M-21 -5 V5 M21 -5 V5" stroke="#000" stroke-opacity=".3"/></g></g>
+  </g>
+  <g opacity=".5"><circle class="fill blink" cx="40" cy="40" r="1.8" style="animation-delay:0s"/><circle class="fill blink" cx="120" cy="70" r="1.8" style="animation-delay:-0.4s"/><circle class="fill blink" cx="70" cy="150" r="1.8" style="animation-delay:-0.8s"/><circle class="fill blink" cx="180" cy="30" r="1.8" style="animation-delay:-1.2000000000000002s"/><circle class="fill blink" cx="20" cy="230" r="1.8" style="animation-delay:-1.6s"/><circle class="fill blink" cx="150" cy="250" r="1.8" style="animation-delay:-2s"/></g></svg>
+      <div class="card__body">
+        <div class="card__k">Master's · Oct 2024 – now</div>
+        <h3>M.Sc. Space Science and Technology</h3>
+        <div class="card__at">University of Bremen</div>
+        <p>Satellite communication, sensors and measurement, space electronics in Verilog, object-oriented Python. Focus on spacecraft subsystems and simulation.</p>
+      </div>
+    </article>
+    <article class="card scene g1">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="ln draw" opacity=".45" d="M0 70 Q25 50 50 70 T100 70 T150 70 T200 70 Q215 90 225 104 Q238 90 250 70 T300 70 T350 70 T400 70"/>
+  <path class="ln" opacity=".3" d="M0 92 H400" stroke-dasharray="6 6"/><circle class="fill blink" cx="225" cy="104" r="6"/>
+  <g transform="translate(318 250)">
+    <path class="fill" opacity=".85" d="M-34 0 L-14 -54 H14 L34 0 Z"/><rect x="-46" y="-4" width="92" height="10" rx="4" class="fill" opacity=".6"/>
+    <g transform="translate(0 -62)"><g><animateTransform attributeName="transform" type="rotate" values="-26;-6;-26" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+      <path class="fill" d="M-58 -6 Q0 52 58 -6 Q0 18 -58 -6 Z"/><path class="ln" stroke-width="3" d="M0 14 L0 -40"/><circle cy="-42" r="5" class="fill"/>
+      <path class="ln" stroke-width="3" d="M-18 -58 Q0 -70 18 -58"><animateTransform attributeName="transform" type="translate" values="0 0;0 -60" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.4s" begin="0s" repeatCount="indefinite"/></path><path class="ln" stroke-width="3" d="M-18 -58 Q0 -70 18 -58"><animateTransform attributeName="transform" type="translate" values="0 0;0 -60" dur="2.4s" begin="-0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.4s" begin="-0.8s" repeatCount="indefinite"/></path><path class="ln" stroke-width="3" d="M-18 -58 Q0 -70 18 -58"><animateTransform attributeName="transform" type="translate" values="0 0;0 -60" dur="2.4s" begin="-1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.4s" begin="-1.6s" repeatCount="indefinite"/></path>
+    </g></g>
+  </g></svg>
+      <div class="card__body">
+        <div class="card__k">Project · mission operations</div>
+        <h3>CubeSat ground segment</h3>
+        <p>Pass scheduler on real MOVE-II TLEs, telemetry anomaly detection tied to SOPs, and a YAMCS database of EPS parameters, alarms and commands.</p>
+        <div class="tags"><span>Python</span><span>YAMCS</span><span>Skyfield</span></div>
+      </div>
+    </article>
+    <article class="card scene g2">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(360 50)"><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="20s" repeatCount="indefinite"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(0)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(45)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(90)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(135)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(180)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(225)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(270)"/><path class="ln" opacity=".7" d="M0 -30 V-42" transform="rotate(315)"/></g><circle r="20" class="fill"/></g>
+  <g transform="translate(276 150)">
+    <path class="fill" opacity=".95" d="M-24 -10 L0 -22 L24 -10 L24 20 L0 32 L-24 20 Z"/><path d="M-24 -10 L0 2 L24 -10 M0 2 V32" stroke="#000" stroke-opacity=".25" fill="none"/>
+    <g opacity=".85"><path class="fill" d="M-30 -4 L-94 -36 L-94 0 L-30 32 Z" opacity=".55"/><path d="M-46 4 V38 M-62 -4 V30 M-78 -12 V22 M-30 14 L-94 -18" stroke="#000" stroke-opacity=".3" fill="none"/>
+      <path class="fill" d="M30 -4 L94 -36 L94 0 L30 32 Z" opacity=".55"/><path d="M46 4 V38 M62 -4 V30 M78 -12 V22 M30 14 L94 -18" stroke="#000" stroke-opacity=".3" fill="none"/></g>
+  </g>
+  <rect x="-200" y="0" width="160" height="300" fill="#000" opacity=".28"><animate attributeName="x" values="-200;420;420" keyTimes="0;.55;1" dur="6s" repeatCount="indefinite"/></rect>
+  <g transform="translate(206 246)"><rect width="150" height="20" rx="10" class="ln" stroke-width="2.5"/><rect x="4" y="4" height="12" rx="6" class="fill"><animate attributeName="width" values="142;70;142" dur="6s" repeatCount="indefinite"/></rect></g></svg>
+      <div class="card__body">
+        <div class="card__k">Project · power</div>
+        <h3>CubeSat EPS simulation</h3>
+        <p>Li-ion battery model, orbit propagation and autonomous power logic in testable modules.</p>
+        <a class="go" href="https://github.com/pruthvirajshinde2468-source/CubeSat-EPS-Simulation" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+    </article>
+    <article class="card scene g4">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="ln" opacity=".3" d="M150 290 C230 280 300 180 330 120 S390 20 400 0"/>
+  <path class="ln streak" opacity=".5" d="M200 40 l-40 60" style="animation-delay:0s"/><path class="ln streak" opacity=".5" d="M234 110 l-40 60" style="animation-delay:-0.25s"/><path class="ln streak" opacity=".5" d="M268 180 l-40 60" style="animation-delay:-0.5s"/><path class="ln streak" opacity=".5" d="M302 40 l-40 60" style="animation-delay:-0.75s"/><path class="ln streak" opacity=".5" d="M336 110 l-40 60" style="animation-delay:-1s"/><path class="ln streak" opacity=".5" d="M370 180 l-40 60" style="animation-delay:-1.25s"/>
+  <g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" path="M150 290 C230 280 300 180 330 120 S390 20 400 0" keyPoints="0;.62;.62" keyTimes="0;.85;1" calcMode="spline" keySplines=".3 0 .6 1;0 0 1 1"/>
+    <g transform="rotate(90)">
+      <path class="fill" d="M0 -38 Q12 -24 12 0 V24 H-12 V0 Q-12 -24 0 -38 Z"/><path class="fill" opacity=".75" d="M-12 10 L-24 30 H-12 Z M12 10 L24 30 H12 Z"/>
+      <circle cy="-10" r="5" fill="#000" fill-opacity=".35"/>
+      <path fill="#ffd166" d="M-8 26 Q0 60 8 26 Z"><animate attributeName="d" values="M-8 26 Q0 60 8 26 Z;M-8 26 Q0 46 8 26 Z;M-8 26 Q0 60 8 26 Z" dur=".18s" repeatCount="indefinite"/></path>
+    </g></g>
+  <path class="ln draw" opacity=".45" d="M10 280 C60 280 90 150 130 140 C170 130 190 250 260 270"/></svg>
+      <div class="card__body">
+        <div class="card__k">Project · launch</div>
+        <h3>Max-Q survival analysis</h3>
+        <p>Ascent through the 1976 standard atmosphere with Mach-dependent drag and jet-stream winds, checked against Falcon 9.</p>
+        <a class="go" href="https://github.com/pruthvirajshinde2468-source/Max-Q-Survival-Analysis-Tool-" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+    </article>
+    <article class="card scene g1">
+      <svg class="viz" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(332 268)">
+    <path class="ln" opacity=".7" d="M-46 0 V-170 M-46 -150 H-20 M-46 -110 H-20 M-46 -70 H-20 M-46 -30 H-20 M-58 0 H46"/>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -4;0 0" dur="3s" repeatCount="indefinite"/>
+      <path class="fill" d="M0 -168 Q16 -146 16 -110 V-14 H-16 V-110 Q-16 -146 0 -168 Z"/><path class="fill" opacity=".75" d="M-16 -46 L-32 -10 H-16 Z M16 -46 L32 -10 H16 Z"/>
+      <circle cy="-118" r="6" fill="#000" fill-opacity=".35"/><path class="ln" d="M-16 -80 H16" stroke="#000" stroke-opacity=".3"/>
+    </g>
+    <ellipse cy="2" rx="40" ry="6" class="fill" opacity=".25"><animate attributeName="rx" values="40;52;40" dur="3s" repeatCount="indefinite"/></ellipse>
+  </g>
+  <g class="fill"><rect class="grow soft" x="150" y="162" width="9" height="100" rx="2"/><rect class="grow soft" x="163" y="182" width="9" height="80" rx="2"/><rect class="grow soft" x="176" y="198" width="9" height="64" rx="2"/><rect class="grow soft" x="189" y="214" width="9" height="48" rx="2"/><rect class="grow soft" x="202" y="230" width="9" height="32" rx="2"/><rect class="grow " x="215" y="242" width="9" height="20" rx="2"/><rect class="grow soft" x="228" y="222" width="9" height="40" rx="2"/><rect class="grow soft" x="241" y="202" width="9" height="60" rx="2"/><rect class="grow soft" x="254" y="178" width="9" height="84" rx="2"/><rect class="grow soft" x="267" y="166" width="9" height="96" rx="2"/></g>
+  <path class="fill blink" d="M213 220 L218 212 L223 220 Z"/></svg>
+      <div class="card__body">
+        <div class="card__k">Project · mission planning</div>
+        <h3>Rideshare launch window optimizer</h3>
+        <p>Hohmann delta-V, plane change and J2 drift score each launch day from Andøya for three CubeSat customers.</p>
+        <a class="go" href="https://github.com/pruthvirajshinde2468-source/launch-window-optimizer" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+    </article>
+  </div>
 
-                <!-- Mission 2: CubeSat EPS -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Space Systems</span>
-                        <h3 class="project-title">CubeSat EPS Simulation</h3>
-                        <p class="project-desc">High-fidelity physics simulation of a CubeSat electrical power system —
-                            Li-ion battery modelling, orbital propagation, and autonomous power management logic,
-                            decomposed into modular testable subsystems.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>Power Systems</span><span>Orbital Mechanics</span>
-                        </div>
-                        <a class="project-link"
-                            href="https://github.com/pruthvirajshinde2468-source/CubeSat-EPS-Simulation"
-                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </article>
+  <div class="spiral" id="spiralDE" aria-hidden="true">
+    <div class="ring">
+    <div class="spiral__t"><small>Germany, in one turn</small><h2>Two years<br>in Bremen</h2></div>
+    <div class="sc g3"><b>YAMCS</b><span>Mission database: EPS parameters, alarms, commands</span></div>
+    <div class="sc g1"><b>Skyfield</b><span>TLE propagation on real MOVE-II data</span></div>
+    <div class="sc g4"><b>Pass planning</b><span>Ground station passes scheduled for a CubeSat</span></div>
+    <div class="sc g2"><b>Anomalies</b><span>Telemetry limits tied to formal SOPs</span></div>
+    <div class="sc g3"><b>Li-ion models</b><span>Battery and power logic for the EPS</span></div>
+    <div class="sc g1"><b>USSA 1976</b><span>Atmosphere model behind the Max-Q tool</span></div>
+    <div class="sc g4"><b>J2 drift</b><span>RAAN drift priced into every launch day</span></div>
+    <div class="sc g2"><b>QPSK, 16-QAM</b><span>Comm link with Hamming (7,4) over AWGN</span></div>
+    <div class="sc g3"><b>Thermal nets</b><span>Lumped-parameter nodes in object-oriented Python</span></div>
+    <div class="sc g1"><b>Verilog</b><span>Digital design for space electronics</span></div>
+    <div class="sc g4"><b>AgentScope</b><span>Multi-agent finance bot on the Gemini API</span></div>
+    <div class="sc g2"><b>CI/CD</b><span>GitLab pipelines for the launch optimizer</span></div>
+    </div>
+  </div>
+</div>
 
-                <!-- Mission 3: Max-Q -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Aerospace Engineering</span>
-                        <h3 class="project-title">Max-Q Survival Analysis Tool</h3>
-                        <p class="project-desc">Rocket ascent simulation locating maximum dynamic pressure and its
-                            structural implications — USSA 1976, Mach-dependent drag, jet-stream wind model, four
-                            throttle strategies. Validated against published Falcon 9 Max-Q data.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>NumPy</span><span>Streamlit</span>
-                        </div>
-                        <a class="project-link"
-                            href="https://github.com/pruthvirajshinde2468-source/Max-Q-Survival-Analysis-Tool-"
-                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </article>
+<div class="track" aria-hidden="true"></div>
 
-                <!-- Mission 4: Launch Optimizer -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Mission Planning</span>
-                        <h3 class="project-title">Rideshare Launch Window Optimizer</h3>
-                        <p class="project-desc">Multi-objective optimizer serving CubeSat customers with different
-                            target orbits on one launch: Hohmann delta-V, inclination cost, J2 RAAN drift and sun angles
-                            for Andøya Space Center, plus deployment sequencing and collision avoidance.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>Skyfield</span><span>Streamlit</span><span>CI/CD</span>
-                        </div>
-                        <a class="project-link"
-                            href="https://github.com/pruthvirajshinde2468-source/launch-window-optimizer"
-                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </article>
+<section class="finale" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Let's talk</h2>
+  <div class="grid" id="grid">
+    <div class="box box--form">
+      <small>Write to me</small>
+      <strong>Working student, HiWi, internship or thesis</strong>
+      <!-- sends through Web3Forms (story.js, W3F_KEY); without a key it opens the visitor's mail app instead -->
+      <form id="form">
+        <label for="f-name">Your name<input id="f-name" name="name" required autocomplete="name"></label>
+        <label for="f-mail">Your email<input id="f-mail" name="email" type="email" required autocomplete="email"></label>
+        <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="send" type="submit" id="send">Send message</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <a class="box g4" href="https://github.com/pruthvirajshinde2468-source" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><small>GitHub</small><strong>Code for every project</strong><span>pruthvirajshinde2468-source ↗</span></a>
+    <a class="box g1" href="https://linkedin.com/in/pruthviraj-shinde-331856372" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><small>LinkedIn</small><strong>Pruthviraj Shinde</strong><span>Connect ↗</span></a>
+    <a class="box g2" href="Pruthviraj_Shinde_CV.pdf" download><small>CV</small><strong>Download my CV</strong><span>PDF</span></a>
+    <div class="box g3"><small>Email</small><strong id="mail">pruthvirajshinde2468@gmail.com</strong><button class="copy" type="button" id="copy">Copy address</button></div>
+    <div class="box box--half"><small>Available</small><strong>From October 2026</strong><span>Bremen, open to moving within Germany. Residence permit with work authorisation.</span></div>
+    <div class="box box--half"><small>Languages</small><strong>EN C1 · DE B1</strong><span>Marathi and Hindi native</span></div>
+  </div>
+  <p class="foot">© 2026 Pruthviraj Shinde · Bremen</p>
+</section>
 
-                <!-- Mission 5: Digital Communication -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Signal Processing</span>
-                        <h3 class="project-title">Digital Communication Link</h3>
-                        <p class="project-desc">Full link simulation with Hamming (7,4) error correction and QPSK/16-QAM
-                            over AWGN, including matched filtering, upsampling, and a GEO satellite path-loss model —
-                            evaluated by BER vs. SNR curves and constellation diagrams.</p>
-                        <div class="project-tags">
-                            <span>MATLAB</span><span>Python</span><span>Telecomm</span>
-                        </div>
-                        <a class="project-link"
-                            href="https://github.com/pruthvirajshinde2468-source/communication-system-simulation"
-                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </article>
-
-                <!-- Mission 6: Thermal Simulator -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Simulation &amp; Control</span>
-                        <h3 class="project-title">Thermal Network Simulator</h3>
-                        <p class="project-desc">Lumped-parameter thermal network tool for aerospace heat dissipation
-                            analysis — thermal nodes, conductances, and boundary conditions modelled as structured
-                            object-oriented elements.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>Thermal Dynamics</span><span>OOP</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mission 7: Battery Monitoring -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Embedded Systems</span>
-                        <h3 class="project-title">PIC18 Battery Diagnostic System</h3>
-                        <p class="project-desc">Real-time battery voltage monitoring written from scratch in Embedded C
-                            on PIC18, with 99% reliable status reporting for lifetime testing.</p>
-                        <div class="project-tags">
-                            <span>Embedded C</span><span>PIC18</span><span>PCB</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mission 8: Mini Drone -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Mechatronics</span>
-                        <h3 class="project-title">Educational Mini Drone Kit</h3>
-                        <p class="project-desc">Wi-Fi controlled drone kit with gyroscope, barometer, and accelerometer
-                            fusion, custom PCB layouts, and 3D CAD — flight stability improved 15% through iterative
-                            hardware-software co-design.</p>
-                        <div class="project-tags">
-                            <span>Arduino ATmega</span><span>SolidWorks</span><span>PCB</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mission 9: Wireless EV -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Power Electronics</span>
-                        <h3 class="project-title">Wireless EV Charging Optimization</h3>
-                        <p class="project-desc">Concept, schematic, and full circuit design in EasyEDA that improved
-                            wireless power transfer efficiency by 12%. Co-authored published research (ISBN
-                            9789334061840).</p>
-                        <div class="project-tags">
-                            <span>Circuit Design</span><span>EasyEDA</span><span>Publication</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mission 10: Thickness Device -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Instrumentation</span>
-                        <h3 class="project-title">Automated Thickness Measurement</h3>
-                        <p class="project-desc">Sheet-metal thickness measurement device using strain gauges with
-                            error-compensation algorithms that cancel machine vibration noise.</p>
-                        <div class="project-tags">
-                            <span>Strain Gauges</span><span>DAQ</span><span>Prototyping</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mission 11: Bird Deterrent -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Computer Vision</span>
-                        <h3 class="project-title">Bird Deterrent Device</h3>
-                        <p class="project-desc">Non-harmful UV-light deterrent for solar/wind farms and power stations
-                            — concept and 3D model in Fusion 360 with ESP32-CAM object detection. Registered copyright
-                            (Diary No. 9515/2024-CO/L).</p>
-                        <div class="project-tags">
-                            <span>ESP32-CAM</span><span>Fusion 360</span><span>Copyright</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mission 12: AI Finance -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">AI &amp; Automation</span>
-                        <h3 class="project-title">AI Finance Telegram Bot</h3>
-                        <p class="project-desc">Telegram bot built on the Google Gemini API for financial analysis and
-                            user interaction, using prompt engineering and multi-agent design (AgentScope) in an agentic
-                            workflow architecture.</p>
-                        <div class="project-tags">
-                            <span>Python</span><span>Gemini API</span><span>AgentScope</span>
-                        </div>
-                        <a class="project-link"
-                            href="https://github.com/pruthvirajshinde2468-source/Personal_Finance_advisor"
-                            target="_blank" rel="noopener">View repository <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </article>
-
-                <!-- Mission 13: Effi Cycle -->
-                <article class="project-card reveal">
-                    <div class="project-info">
-                        <span class="project-category">Competition</span>
-                        <h3 class="project-title">Effi-Cycle Season 12 — SAE INDIA</h3>
-                        <p class="project-desc">Hybrid electric-manual cycle with optimized gear system and power
-                            transmission calculations. All-India Rank 14 with team "Phoenix Racing".</p>
-                        <div class="project-tags">
-                            <span>Powertrain</span><span>Design</span><span>Teamwork</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6) Let's Collaborate Section -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-num">06 // COLLABORATION</span>
-                <h2 class="section-title">Let's Work Together.</h2>
-            </div>
-
-            <div class="about-content">
-                <div class="about-text reveal">
-                    <p>I am looking for working-student, HiWi, internship, or master-thesis roles in space systems,
-                        GNC/AOCS, spacecraft software and AI, or mechatronics and embedded prototyping. Based in Bremen,
-                        available from October 2026, and open to relocating within Germany for the right role.</p>
-                    <div class="hero-btns">
-                        <a href="mailto:pruthvirajshinde2468@gmail.com" class="btn btn-primary">Transmit Message <i
-                                class="fas fa-paper-plane"></i></a>
-                        <a href="./Pruthviraj_Shinde_CV.pdf" class="btn btn-outline" download><i
-                                class="fas fa-file-arrow-down"></i> Download CV</a>
-                        <a href="https://linkedin.com/in/pruthviraj-shinde-331856372" target="_blank" rel="noopener"
-                            class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    </div>
-                </div>
-
-                <div class="skills-grid reveal">
-                    <div class="skill-box">
-                        <h4>Contact Detail</h4>
-                        <div class="skill-list">
-                            <p><i class="fas fa-envelope"></i> <a
-                                    href="mailto:pruthvirajshinde2468@gmail.com">pruthvirajshinde2468@gmail.com</a></p>
-                            <p><i class="fas fa-phone"></i> <a href="tel:+4917680670004">+49 176 80670004</a></p>
-                            <p><i class="fas fa-location-dot"></i> Bremen, Germany</p>
-                        </div>
-                    </div>
-                    <div class="skill-box">
-                        <h4>Digital Records</h4>
-                        <div class="skill-list">
-                            <p><i class="fab fa-github"></i> <a href="https://github.com/pruthvirajshinde2468-source"
-                                    target="_blank" rel="noopener">github.com/pruthvirajshinde2468-source</a></p>
-                            <p><i class="fab fa-linkedin"></i> <a
-                                    href="https://linkedin.com/in/pruthviraj-shinde-331856372" target="_blank"
-                                    rel="noopener">linkedin.com/in/pruthviraj-shinde</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 PRUTHVIRAJ SHINDE // MISSION CONTROL // M.SC. SPACE SCIENCE &amp; TECHNOLOGY</p>
-        </div>
-    </footer>
-
-    <script src="./app.js"></script>
+<script src="land2.js"></script>
+<script src="story.js"></script>
 </body>
-
 </html>
