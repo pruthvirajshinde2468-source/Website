@@ -313,7 +313,7 @@
   // contact: the form opens the visitor's mail app; copy puts the address on the clipboard
   const MAIL = 'pruthvirajshinde2468@gmail.com';
   // Web3Forms access key (public by design: it only lets this form email Pruthviraj). Empty = mail-app fallback.
-  const W3F_KEY = '';
+  const W3F_KEY = '337ffba4-cc7a-478c-a3f2-2260decee1ff';
   const mailApp = f => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Hello from ' + f.get('name'))}&body=${encodeURIComponent(f.get('message') + '\n\n' + f.get('name') + ', ' + f.get('email'))}`; };
   $('form').addEventListener('submit', async e => {
     e.preventDefault();
